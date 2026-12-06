@@ -51,17 +51,19 @@ require("mason").setup()
 require("mason-lspconfig").setup()
 require("mason-tool-installer").setup({
 	ensure_installed = {
+		-- LSP
 		"angularls",
 		"lua_ls",
-		"pyright",
-		"ruff",
-		"stylua",
 		"gopls",
 		"tailwindcss",
-		"oxfmt",
-		"prettierd",
+		"ty",
 		"vtsls",
 		"vue_ls",
+		-- Formatter
+		"oxfmt",
+		"ruff",
+		"stylua",
+		"prettierd",
 	},
 })
 
