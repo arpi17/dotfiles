@@ -63,6 +63,34 @@ config.scrollback_lines = 1000
 -- Default workspace name
 config.default_workspace = "main"
 
+-- Smart pane navigation (forwards Ctrl+h/j/k/l to Neovim splits via smart-splits.nvim,
+-- falls back to WezTerm pane navigation at the edge)
+local function is_vim(pane)
+	-- Set by smart-splits.nvim, unset on ExitPre in Neovim
+	return pane:get_user_vars().IS_NVIM == "true"
+end
+
+local nav_direction = {
+	h = "Left",
+	j = "Down",
+	k = "Up",
+	l = "Right",
+}
+
+local function split_nav(key)
+	return {
+		key = key,
+		mods = "CTRL",
+		action = wezterm.action_callback(function(win, pane)
+			if is_vim(pane) then
+				win:perform_action({ SendKey = { key = key, mods = "CTRL" } }, pane)
+			else
+				win:perform_action({ ActivatePaneDirection = nav_direction[key] }, pane)
+			end
+		end),
+	}
+end
+
 -- Keymaps
 config.leader = { key = "Space", mods = "CTRL", timeout_milliseconds = 2000 }
 config.keys = {
@@ -78,11 +106,11 @@ config.keys = {
 	{ mods = "LEADER", key = "|", action = act.SplitHorizontal({ domain = "CurrentPaneDomain" }) },
 	-- Split vertical
 	{ mods = "LEADER", key = "-", action = act.SplitVertical({ domain = "CurrentPaneDomain" }) },
-	-- Pane navigation
-	{ mods = "CTRL", key = "h", action = act.ActivatePaneDirection("Left") },
-	{ mods = "CTRL", key = "j", action = act.ActivatePaneDirection("Down") },
-	{ mods = "CTRL", key = "k", action = act.ActivatePaneDirection("Up") },
-	{ mods = "CTRL", key = "l", action = act.ActivatePaneDirection("Right") },
+	-- Pane navigation (Neovim-aware, see split_nav above)
+	split_nav("h"),
+	split_nav("j"),
+	split_nav("k"),
+	split_nav("l"),
 	-- Zoom pane
 	{ mods = "LEADER", key = "z", action = act.TogglePaneZoomState },
 	-- Copy mode

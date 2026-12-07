@@ -3,8 +3,8 @@ eval "$(/opt/homebrew/bin/brew shellenv)"
 export HOMEBREW_NO_ANALYTICS=1
 
 # Default editor
-export VISUAL=nvim
 export EDITOR=nvim
+export VISUAL=nvim
 
 # Aliases
 alias c=clear
@@ -28,6 +28,25 @@ eval "$(zoxide init zsh)"
 
 # Oh My Posh config
 eval "$(oh-my-posh init zsh --config ~/.config/omp/theme.json)"
+# The following lines have been added by Docker Desktop to enable Docker CLI completions.
+fpath=(/Users/arpadillyes/.docker/completions $fpath)
+autoload -Uz compinit
+(( ${+_comps[docker]} )) || compinit
+# End of Docker CLI completions
 
-# Source local zsh settings if exist
-[[ -f ~/.zshrc.local ]] && source ~/.zshrc.local
+# Activate venv automatically
+function chpwd() {
+    # Keeps the active venv in sync with whichever project directory you're in
+    if [[ -f "$PWD/.venv/bin/activate" ]]; then
+        source "$PWD/.venv/bin/activate"
+    elif [[ -n "$VIRTUAL_ENV" && "$PWD" != "$VIRTUAL_ENV"* ]]; then
+        deactivate
+    fi
+}
+
+# Run once on startup so new tabs activate the venv immediately
+chpwd
+
+
+# FIX LIB PATH TO RUN MYPY LOCALLY
+export DYLD_FALLBACK_LIBRARY_PATH=/opt/homebrew/lib
