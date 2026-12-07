@@ -53,6 +53,7 @@ require("mason-tool-installer").setup({
 	ensure_installed = {
 		-- LSP
 		"angularls",
+		"djls",
 		"lua_ls",
 		"gopls",
 		"tailwindcss",
