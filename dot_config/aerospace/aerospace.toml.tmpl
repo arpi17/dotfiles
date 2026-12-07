@@ -131,12 +131,7 @@ alt-e = 'workspace E'
 alt-f = 'workspace F' # Firefox
 alt-g = 'workspace G'
 alt-i = 'workspace I'
-{{ if .work -}}
 alt-m = 'workspace M'
-{{ else -}}
-# alt-m = 'workspace M'
-{{ end -}}
-
 alt-n = 'workspace N' # Apple Notes
 alt-o = 'workspace O' # Obsidian
 alt-p = 'workspace P'
@@ -250,11 +245,15 @@ run = 'move-node-to-workspace W'
 if.app-id = 'com.linear'
 run = 'move-node-to-workspace B'
 
-{{ if .work -}}
 [[on-window-detected]]
+{{ if .work -}}
 if.app-id = 'com.microsoft.Outlook'
+{{ else -}}
+if.app-id = 'com.fastmail.mac.Fastmail'
+{{ end -}}
 run = 'move-node-to-workspace M'
 
+{{ if .work -}}
 [[on-window-detected]]
 if.app-id = 'com.electron.dockerdesktop'
 run = 'move-node-to-workspace D'
