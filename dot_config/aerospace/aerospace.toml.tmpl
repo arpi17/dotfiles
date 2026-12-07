@@ -142,7 +142,7 @@ alt-t = 'workspace T' # Terminal
 alt-u = 'workspace U'
 alt-v = 'workspace V'
 alt-w = 'workspace W' # Work: Slack / MS Teams
-alt-x = 'workspace X' # Xcode
+alt-x = 'workspace X' # AI: ChatGPT / Claude
 alt-y = 'workspace Y'
 alt-z = 'workspace Z'
 
@@ -257,12 +257,16 @@ run = 'move-node-to-workspace M'
 [[on-window-detected]]
 if.app-id = 'com.electron.dockerdesktop'
 run = 'move-node-to-workspace D'
+{{ end -}}
 
 [[on-window-detected]]
+{{ if .work -}}
 if.app-id = 'com.anthropic.claudefordesktop'
+{{ else -}}
+if.app-id = 'com.openai.codex'
+{{ end -}}
 run = 'move-node-to-workspace X'
 
-{{ end -}}
 [[on-window-detected]]
 if.app-id = 'com.1password.1password'
 run = 'move-node-to-workspace 1'
