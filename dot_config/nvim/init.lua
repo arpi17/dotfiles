@@ -18,22 +18,6 @@ require("oil").setup()
 
 vim.keymap.set("n", "<leader>o", "<cmd>Oil --float<CR>", { desc = "[O]il" })
 
--- Smart splits (seamless navigation with WezTerm panes)
-vim.pack.add({
-	{ src = "https://github.com/mrjones2014/smart-splits.nvim" },
-})
-
-local smart_splits = require("smart-splits")
-smart_splits.setup({
-	-- Allow Ctrl+hjkl to unzoom and move focus even when the WezTerm pane is zoomed
-	disable_multiplexer_nav_when_zoomed = false,
-})
-
-vim.keymap.set("n", "<C-h>", smart_splits.move_cursor_left, { desc = "Move focus to the left window" })
-vim.keymap.set("n", "<C-j>", smart_splits.move_cursor_down, { desc = "Move focus to the lower window" })
-vim.keymap.set("n", "<C-k>", smart_splits.move_cursor_up, { desc = "Move focus to the upper window" })
-vim.keymap.set("n", "<C-l>", smart_splits.move_cursor_right, { desc = "Move focus to the right window" })
-
 -- Treesitter
 vim.pack.add({
 	{ src = "https://github.com/nvim-treesitter/nvim-treesitter" },
@@ -67,18 +51,20 @@ require("mason").setup()
 require("mason-lspconfig").setup()
 require("mason-tool-installer").setup({
 	ensure_installed = {
+		-- LSP
 		"angularls",
 		"djls",
 		"lua_ls",
-		"ruff",
-		"stylua",
 		"gopls",
 		"tailwindcss",
-		"oxfmt",
-		"prettierd",
 		"ty",
 		"vtsls",
 		"vue_ls",
+		-- Formatter
+		"ruff",
+		"stylua",
+		"oxfmt",
+		"prettierd",
 	},
 })
 
